@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NuxVerify – Panel Pterodactyl</title>
+
+<style>
+:root{
+  --card:#161a2e;
+  --blue:#229ED9;
+  --text:#e8eaf6;
+  --muted:#aab0d6;
+  --radius:18px;
+}
+
+*{box-sizing:border-box;font-family:Inter,system-ui,sans-serif}
+
+body{
+  margin:0;
+  background:linear-gradient(135deg,#0b0e1a,#12163a);
+  color:var(--text);
+  display:flex;
+  justify-content:center;
+  padding:24px 16px;
+}
+
+
+#loading-screen{
+  position:fixed;
+  inset:0;
+  background:#000;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+}
+.loading-ball{
+  width:64px;height:64px;border-radius:50%;
+  border:5px solid rgba(255,255,255,.15);
+  border-top:5px solid var(--blue);
+  animation:spin 1s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{margin-top:16px;color:#fff;font-size:14px}
+.loading-dots::after{content:"";animation:dots 1.5s infinite}
+@keyframes dots{0%{content:""}33%{content:"."}66%{content:".."}100%{content:"..."}}
+
+.container{max-width:430px;width:100%}
+
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:24px;
+  box-shadow:0 16px 36px rgba(0,0,0,.45);
+}
+
+
+.profile{display:flex;flex-direction:column;align-items:center;margin-bottom:28px}
+.profile img{
+  width:120px;height:120px;border-radius:20px;
+  object-fit:cover;margin-bottom:14px;
+}
+.profile-name{display:flex;align-items:center;gap:6px;font-size:20px;font-weight:700}
+.verify-badge{width:22px;height:22px}
+.profile-sub{font-size:13px;color:var(--muted);margin-top:6px}
+
+
+.panel-list{display:flex;flex-direction:column;gap:14px}
+.panel-item{
+  background:#0f1433;border-radius:16px;padding:18px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.panel-spec{font-size:14px}
+.panel-spec span{display:block;font-size:12px;color:var(--muted)}
+.panel-price{font-size:16px;font-weight:700;color:var(--blue)}
+
+
+.btn{
+  margin-top:24px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:16px;
+  border-radius:16px;
+  text-decoration:none;
+  font-weight:600;
+  color:#fff;
+  background:linear-gradient(135deg,var(--blue),#1d8fc9);
+}
+.telegram-icon{
+  width:22px;
+  height:22px;
+  fill:#fff;
+}
+
+
+.music-fab-top{
+  position:fixed;
+  top:16px;
+  right:16px;
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  background:rgba(34,158,217,.18);
+  border:2px solid var(--blue);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  z-index:10000;
+  backdrop-filter:blur(8px);
+}
+.music-fab-top svg{
+  width:24px;
+  height:24px;
+  fill:var(--blue);
+}
+
+footer{text-align:center;font-size:12px;color:var(--muted);margin-top:14px}
+</style>
+</head>
+
+<body>
+
+
+<div id="loading-screen">
+  <div class="loading-ball"></div>
+  <div class="loading-text">Loading<span class="loading-dots"></span></div>
+</div>
+
+
+<div class="music-fab-top" id="musicBtn">
+  <svg id="musicIcon" viewBox="0 0 24 24">
+    <path d="M8 5v14l11-7z"/>
+  </svg>
+</div>
+
+<audio id="music" src="https://risrfgvolfxuavpsmfjn.supabase.co/storage/v1/object/public/uploads/1769917452508-hkn8l4qs.mp3" loop></audio>
+
+<div class="container">
+<div class="card">
+
+  <div class="profile">
+    <img src="https://risrfgvolfxuavpsmfjn.supabase.co/storage/v1/object/public/uploads/1769914936351-wew8l5a7.png">
+    <div class="profile-name">
+      NuxVerify
+      <svg class="verify-badge" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" fill="#1D9BF0"/>
+        <path d="M10.2 14.6 7.6 12l-1.2 1.2 3.8 3.8 7-7-1.2-1.2z" fill="#fff"/>
+      </svg>
+    </div>
+    <div class="profile-sub">PTERODACTYL PANEL</div>
+  </div>
+
+  <div class="panel-list">
+    <div class="panel-item"><div class="panel-spec">RAM 5GB • CPU 100%<span>PTERODACTYL PANEL</span></div><div class="panel-price">3K</div></div>
+    <div class="panel-item"><div class="panel-spec">RAM 6GB • CPU 120%<span>PTERODACTYL PANEL</span></div><div class="panel-price">4K</div></div>
+    <div class="panel-item"><div class="panel-spec">RAM 7GB • CPU 140%<span>PTERODACTYL PANEL</span></div><div class="panel-price">5K</div></div>
+    <div class="panel-item"><div class="panel-spec">RAM 8GB • CPU 160%<span>PTERODACTYL PANEL</span></div><div class="panel-price">6K</div></div>
+    <div class="panel-item"><div class="panel-spec">RAM 9GB • CPU 180%<span>PTERODACTYL PANEL</span></div><div class="panel-price">7K</div></div>
+    <div class="panel-item"><div class="panel-spec">RAM 10GB • CPU 200%<span>PTERODACTYL PANEL</span></div><div class="panel-price">8K</div></div>
+    <div class="panel-item"><div class="panel-spec">RAM UNLI • CPU UNLI<span>PTERODACTYL PANEL</span></div><div class="panel-price">9K</div></div>
+  </div>
+
+  
+  <a href="https://t.me/thenuxoffc" class="btn">
+    <svg class="telegram-icon" viewBox="0 0 24 24">
+      <path d="M22 2 2.6 10.7c-1 .4-1 1.1-.2 1.4l5 1.5 1.9 5.7c.3.8.7.8 1.2.3l2.8-2.7 5.8 4.2c1 .6 1.8.3 2.1-.9L24 3.4c.3-1.4-.5-2-2-1.4z"/>
+    </svg>
+    Order via Telegram
+  </a>
+
+</div>
+<footer>© 2026 NuxVerify</footer>
+</div>
+
+<script>
+document.body.style.overflow="hidden";
+setTimeout(()=>{
+  document.getElementById("loading-screen").style.display="none";
+  document.body.style.overflow="auto";
+},2000);
+
+const music=document.getElementById("music");
+const btn=document.getElementById("musicBtn");
+const icon=document.getElementById("musicIcon");
+
+btn.onclick=()=>{
+  if(music.paused){
+    music.play();
+    icon.innerHTML='<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
+  }else{
+    music.pause();
+    icon.innerHTML='<path d="M8 5v14l11-7z"/>';
+  }
+};
+</script>
+
+</body>
+</html>
